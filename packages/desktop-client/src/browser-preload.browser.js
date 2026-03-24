@@ -227,6 +227,11 @@ function createBackendWorker() {
 
       if (window.SharedArrayBuffer) {
         localStorage.removeItem('SharedArrayBufferOverride');
+      } else if (IS_DEV) {
+        // In development mode (e.g. behind a proxy that strips COOP/COEP
+        // headers), automatically enable the SharedArrayBuffer fallback so
+        // the app can start without manual intervention.
+        localStorage.setItem('SharedArrayBufferOverride', 'true');
       }
 
       sharedPort.postMessage({
@@ -257,6 +262,11 @@ function createBackendWorker() {
 
   if (window.SharedArrayBuffer) {
     localStorage.removeItem('SharedArrayBufferOverride');
+  } else if (IS_DEV) {
+    // In development mode (e.g. behind a proxy that strips COOP/COEP
+    // headers), automatically enable the SharedArrayBuffer fallback so
+    // the app can start without manual intervention.
+    localStorage.setItem('SharedArrayBufferOverride', 'true');
   }
 
   worker.postMessage({
